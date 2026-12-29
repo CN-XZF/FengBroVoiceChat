@@ -1,5 +1,0 @@
-mode 1 audible frames 186 mute, reset and teardown OK
-mode 2 audible frames 250 mute, reset and teardown OK
-mode 3 audible frames 207 mute, reset and teardown OK
-mode 4 audible frames 264 mute, reset and teardown OK
-mode 5 audible frames 249 mute, reset and teardown OK

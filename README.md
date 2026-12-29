@@ -2,7 +2,7 @@
 
 基于 [Mumble](https://github.com/mumble-voip/mumble) 的桌面语音客户端，面向游戏组队和多人频道通话。你可以在频道列表里找到队友，查看连接延迟，并根据周围的噪声调整开麦方式和人声隔离强度。
 
-[下载发行版源码](https://github.com/CN-XZF/FengBroVoiceChat/releases/latest) · [Windows 源码](Windows-R6) · [Linux 源码](Linux-R8)
+[下载当前源码](https://github.com/CN-XZF/FengBroVoiceChat/archive/refs/heads/main.zip) · [历史发行版](https://github.com/CN-XZF/FengBroVoiceChat/releases/latest) · [Windows 源码](Windows-R6) · [Linux 源码](Linux-R8)
 
 ## 两个平台有什么区别？
 

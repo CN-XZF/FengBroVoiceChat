@@ -21,4 +21,4 @@
     sudo apt install build-essential cmake ninja-build pkg-config python3 qt6-base-dev qt6-base-dev-tools qt6-tools-dev qt6-tools-dev-tools qt6-l10n-tools qt6-svg-dev libqt6sql6-sqlite libgl-dev libopengl-dev libx11-dev libxi-dev libxext-dev libasound2-dev libssl-dev libprotobuf-dev protobuf-compiler libspdlog-dev libcli11-dev libpoco-dev nlohmann-json3-dev libutfcpp-dev libsndfile1-dev libopus-dev libspeexdsp-dev libsecret-1-dev libpipewire-0.3-dev libpulse-dev ca-certificates
     bash linux-kit/build.sh
 
-输出为 FengBro-R8-Linux-amd64.deb。linux-kit/isolation 包含预训练模型、Linux x64 运行库、校验和与授权文件。Mumble 授权见 mumble/LICENSE。cross-build/r8 为历史研发测试资料，Linux 本地处理测试记录见 linux-kit/bench.log。
+输出为 FengBro-R8-Linux-amd64.deb。linux-kit/isolation 包含预训练模型、Linux x64 运行库、校验和与授权文件。Mumble 授权见 mumble/LICENSE。cross-build/r8 为历史研发测试资料。

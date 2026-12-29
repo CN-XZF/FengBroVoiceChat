@@ -1,12 +1,6 @@
-﻿Feng Bro Voice Chat | Windows x64
-这份补丁包含本地项目截至 2026-12-14 的累计改动，含此前未提交的修改和程序图标。它不是完整的上游源码包。
+Feng Bro Voice Chat 2.1 R6 Preset | Windows x64
 
-1. 使用 base-commit.txt 中列出的 Mumble Git 提交及其子模块，在干净工作树根目录运行 git apply --binary FengBro.patch。已有改动的本地工程无需再次应用。
-2. 本次使用 MSVC 14.44、Qt 6.8.3、CMake、Ninja、vcpkg x64-windows 的 Release 工程，构建目标为 mumble，输出 build/mumble.exe。具体配置见 build-options.txt。
-3. 准备部署目录，包含对应的 Qt 平台、TLS、SQLite、音频、VC 等运行 DLL 和插件。不要在目录内放入用户配置、证书或数据库。bundle.py 会打包目录中除 .exe 外的文件，并自动加入刚生成的客户端和上游 LICENSE。
-4. 在此文件夹运行 python bundle.py "部署目录" "Mumble 源码根目录" "." 生成 runtime.zip。
-5. 编译启动器时使用 .NET Framework 4.x 的 csc.exe，将下面命令的 SRC 换成源码根目录。
-csc.exe /target:winexe /platform:x64 /optimize+ /r:System.IO.Compression.dll /r:System.Windows.Forms.dll /win32icon:"SRC\src\mumble\fengbro.ico" /resource:runtime.zip,runtime.zip /out:FengBroVoiceChat.exe SingleFileLauncher.cs
+改动已合入 Windows-R6/mumble。请在 Windows-R6 目录运行 windows-kit/Build-Windows.ps1，参数示例见仓库根目录 README.md。
 
 启动器会在本机 LocalAppData 下创建 FengBroVoiceChat\Runtime\版本目录。每次启动校验文件，缺失或损坏时自动恢复。配置文件沿用 FengBro\FengBroVoiceChat 目录。开源版权、许可证和第三方依赖信息可在客户端的帮助菜单中查看。
 
