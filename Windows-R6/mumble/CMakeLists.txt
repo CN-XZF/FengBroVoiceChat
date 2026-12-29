@@ -24,6 +24,14 @@ project(mumble
 	LANGUAGES "C" "CXX"
 )
 
+# On Chinese Windows, CMake can decode the UTF-8 /showIncludes probe as GBK.
+# Repair only that exact misdetection so Ninja records header dependencies.
+if(MSVC AND CMAKE_GENERATOR MATCHES "Ninja" AND CMAKE_CL_SHOWINCLUDES_PREFIX STREQUAL "娉ㄦ剰: 鍖呭惈鏂囦欢:  ")
+	set(CMAKE_CL_SHOWINCLUDES_PREFIX "注意: 包含文件:  ")
+	set(CMAKE_C_CL_SHOWINCLUDES_PREFIX "注意: 包含文件:  ")
+	set(CMAKE_CXX_CL_SHOWINCLUDES_PREFIX "注意: 包含文件:  ")
+endif()
+
 set(3RDPARTY_DIR "${CMAKE_SOURCE_DIR}/3rdparty")
 set(PLUGINS_DIR "${CMAKE_SOURCE_DIR}/plugins")
 

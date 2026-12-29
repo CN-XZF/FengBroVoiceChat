@@ -55,7 +55,12 @@ $configure = @('-S', $source, '-B', $build, '-G', 'Ninja',
     "-DCMAKE_TOOLCHAIN_FILE=$toolchain", '-DVCPKG_TARGET_TRIPLET=x64-windows',
     '-DVCPKG_APPLOCAL_DEPS=ON', "-DQt6_DIR=$(Split-Path -Parent $qtConfig)")
 Invoke-BuildCommand 'cmake.exe' ($configure + @($options))
-Invoke-BuildCommand 'cmake.exe' @('--build', $build, '--target', 'mumble')
+Invoke-BuildCommand 'cmake.exe' @('--build', $build, '--clean-first', '--target', 'mumble')
+# Never distribute a build whose Windows audio objects have no header dependency information.
+$deps = & ninja.exe -C $build -t deps 'src/mumble/CMakeFiles/mumble_client_lib.dir/WASAPI.cpp.obj'
+if ($LASTEXITCODE -ne 0 -or -not ($deps -match 'AudioInput\.h$')) {
+    throw 'Ninja missed the WASAPI AudioInput.h dependency. Check MSVC /showIncludes encoding.'
+}
 $client = Resolve-BuildFile $client
 $dependencies = Join-Path $vcpkg 'installed/x64-windows/bin'
 if (Test-Path -LiteralPath $dependencies -PathType Container) {

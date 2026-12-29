@@ -46,6 +46,7 @@
 #include "TalkingUI.h"
 #include "Themes.h"
 #include "VoicePreferences.h"
+#include "FengWindow.h"
 #include <QPushButton>
 #include <QStyleHints>
 #include "Translations.h"
@@ -783,23 +784,7 @@ int main(int argc, char **argv) {
 	if (voicePrefs.contains(QStringLiteral("audio/capture"))) {
 		VoicePreferences::captureEnabled = voicePrefs.value(QStringLiteral("audio/capture")).toBool();
 	} else if (!options.startHiddenInTray) {
-		QMessageBox consent(QMessageBox::Question, QStringLiteral("Feng Bro Voice Chat"),
-			QStringLiteral("允许 Feng Bro Voice Chat 使用麦克风吗？"), QMessageBox::NoButton);
-		consent.setInformativeText(QStringLiteral(
-			"启用后，客户端将向 Windows 请求使用麦克风，用于语音通话和输入电平检测。"
-			"选择“仅收听”不会启动麦克风。可随时在“设置 → 音频输入”中更改。\n\n"
-			"如果 Windows 已阻止访问，请在系统设置中允许桌面应用访问麦克风。"));
-		auto *enable = consent.addButton(QStringLiteral("启用麦克风"), QMessageBox::AcceptRole);
-		auto *listen = consent.addButton(QStringLiteral("仅收听"), QMessageBox::RejectRole);
-		auto *privacy = consent.addButton(QStringLiteral("Windows 麦克风设置"), QMessageBox::ActionRole);
-		consent.setDefaultButton(listen);
-		consent.setEscapeButton(listen);
-		do {
-			consent.exec();
-			if (consent.clickedButton() == privacy && !VoicePreferences::openWindowsPrivacy())
-				consent.setInformativeText(QStringLiteral("请打开 Windows 设置 → 隐私和安全性 → 麦克风，允许桌面应用访问麦克风。"));
-		} while (consent.clickedButton() == privacy);
-		VoicePreferences::setCapture(consent.clickedButton() == enable);
+		VoicePreferences::setCapture(FengWindow::askMicrophone(&VoicePreferences::openWindowsPrivacy));
 	}
 
 	// Initialize proxy settings

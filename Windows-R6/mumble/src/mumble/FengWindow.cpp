@@ -21,6 +21,7 @@
 #include <QPainterPath>
 #include <QPushButton>
 #include <QShortcut>
+#include <QScreen>
 #include <QWindow>
 
 namespace {
@@ -39,11 +40,13 @@ public:
 		if (window->isMinimized() || window->size().isEmpty())
 			return;
 
-		// Qt masks use client coordinates. Include the title bar on framed dialogs and tools.
-		QRect bounds = window->rect();
-		if (window->windowHandle() && !window->windowFlags().testFlag(Qt::FramelessWindowHint))
-			bounds = bounds.marginsAdded(window->windowHandle()->frameMargins());
-
+		// Native frames must be composed by Windows. A client mask can clip the caption at high DPI.
+		if (!window->windowFlags().testFlag(Qt::FramelessWindowHint)) {
+			if (!window->mask().isEmpty())
+				window->clearMask();
+			return;
+		}
+		const QRect bounds = window->rect();
 		constexpr int radius = 10;
 		QPainterPath outline;
 		outline.addRoundedRect(QRectF(bounds), radius, radius);
@@ -115,7 +118,7 @@ protected:
 		QPainter p(this);
 		p.setRenderHint(QPainter::Antialiasing);
 		const bool hover = underMouse() || isDown();
-		const QColor ink = palette().color(QPalette::WindowText);
+		const QColor ink = palette().color(QPalette::ButtonText);
 		if (hover) {
 			QColor fill = m_kind == Close ? QColor(211, 61, 80) : ink;
 			if (m_kind != Close)
@@ -306,6 +309,8 @@ void FengWindow::watchCorners(QWidget *window) {
 		default:
 			return;
 	}
+	if (!window->windowFlags().testFlag(Qt::FramelessWindowHint))
+		return;
 	static auto *filter = new CornerFilter(qApp);
 	window->installEventFilter(filter);
 	if (window->isVisible())
@@ -412,10 +417,12 @@ QTabBar::tab:selected { color: #94c0ff; border-bottom-color: #72aaff; }
 	layout->setMenuBar(bar);
 	new WindowFrame(window, bar);
 	base += QStringLiteral(R"FENG(
+QAbstractButton#captionClose { color: #344962; }
 QFrame#fengCaption { background: #edf2f9; border: none; border-bottom: 1px solid #dce4f0; color: #435571; }
 QLabel#fengCaptionText { font-size: 14px; font-weight: 600; color: #263e5b; background: transparent; }
 )FENG");
 	dark += QStringLiteral(R"FENG(
+QAbstractButton#captionClose { color: #e6ebf5; }
 QFrame#fengCaption { background: #15181e; border-color: #303642; color: #c9d3e4; }
 QLabel#fengCaptionText { color: #e6ebf5; }
 )FENG");
@@ -434,6 +441,46 @@ QLabel *addText(QVBoxLayout *column, const QString &text, const QString &name) {
 	return label;
 }
 } // namespace
+
+bool FengWindow::askMicrophone(bool (*openSettings)()) {
+	QDialog dialog;
+	dialog.setWindowTitle(QStringLiteral("Feng Bro Voice Chat"));
+	auto *column = new QVBoxLayout(&dialog);
+	addText(column, QStringLiteral("允许使用麦克风吗？"), QStringLiteral("popupHeading"));
+	addText(column, QStringLiteral("启用后，麦克风将用于语音通话和输入电平检测。\n"
+								  "选择“仅收听”不会启动麦克风。"), QStringLiteral("popupBody"));
+	auto *note = addText(column, QStringLiteral("你可以随时在“设置 → 音频输入”中更改选择。"), QStringLiteral("popupNote"));
+	auto *privacy = new QPushButton(QStringLiteral("打开 Windows 麦克风设置"), &dialog);
+	privacy->setAutoDefault(false);
+	privacy->setToolTip(QStringLiteral("如果系统阻止访问，请允许桌面应用使用麦克风。"));
+	column->addWidget(privacy, 0, Qt::AlignLeft);
+	column->addSpacing(4);
+	auto *actions = new QHBoxLayout();
+	auto *listen = new QPushButton(QStringLiteral("仅收听"), &dialog);
+	auto *enable = new QPushButton(QStringLiteral("启用麦克风"), &dialog);
+	enable->setProperty("primary", true);
+	enable->setAutoDefault(false);
+	listen->setDefault(true);
+	actions->addStretch();
+	actions->addWidget(listen);
+	actions->addWidget(enable);
+	column->addLayout(actions);
+	QObject::connect(enable, &QPushButton::clicked, &dialog, &QDialog::accept);
+	QObject::connect(listen, &QPushButton::clicked, &dialog, &QDialog::reject);
+	QObject::connect(privacy, &QPushButton::clicked, &dialog, [&]() {
+		if (!openSettings()) {
+			note->setText(QStringLiteral("请打开 Windows 设置 → 隐私和安全性 → 麦克风，允许桌面应用访问麦克风。"));
+			dialog.adjustSize();
+		}
+	});
+	decorate(&dialog);
+	dialog.ensurePolished();
+	const int width = qMax(440, dialog.fontMetrics().height() * 24);
+	dialog.setFixedWidth(qMin(width, dialog.screen()->availableGeometry().width() - 24));
+	dialog.adjustSize();
+	listen->setFocus();
+	return dialog.exec() == QDialog::Accepted;
+}
 
 FengWindow::ExitChoice FengWindow::confirmExit(QWidget *parent, bool &remember) {
 	QDialog dialog(parent);

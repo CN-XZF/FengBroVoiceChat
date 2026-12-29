@@ -136,6 +136,18 @@ AudioInputDialog::AudioInputDialog(Settings &st) : ConfigWidget(st) {
 	});
 	connect(qcbBackend, &QComboBox::currentIndexChanged, this, [this] { updateIsolation(); });
 	connect(qcbIsolation, &QComboBox::currentIndexChanged, this, [this] { updateIsolation(); });
+	// Apply only on an explicit choice. Loading saved settings must preserve manual tuning.
+	connect(qcbIsolation, &QComboBox::activated, this, [this](int mode) {
+		if (mode != 5)
+			return;
+		qcbNearField->setCurrentIndex(2);
+		qcbSpeechPresence->setChecked(true);
+		qcbTransmit->setCurrentIndex(Settings::VAD);
+		qrbAmplitude->setChecked(true);
+		qsTransmitHold->setValue(40);
+		qsTransmitMin->setValue(qsTransmitMin->minimum());
+		qsTransmitMax->setValue(qsTransmitMax->minimum());
+	});
 	connect(qpbVoiceSample, &QPushButton::clicked, this, [this] {
 		auto path =
 			QFileDialog::getOpenFileName(this, tr("选择本人独声样本，取开头 3 秒"), QString(), tr("PCM 音频 (*.wav)"));
@@ -273,6 +285,10 @@ void AudioInputDialog::updateIsolation() {
 		msg += tr("仅本机读取前 3 秒，保存路径。");
 	if (mode && qcbBackend->currentIndex() > 0)
 		msg += tr("GPU 会占用显存，部分计算仍用 CPU。点击测试查看执行记录。");
+#ifdef Q_OS_WIN
+	else if (mode)
+		msg += tr("\n使用 AI 降噪时，建议在“计算设备”中选择 GPU 加速。若游戏掉帧或语音断续，可切回 CPU。");
+#endif
 	auto error = validationError();
 	if (!error.isEmpty())
 		msg += QStringLiteral("\n") + error;

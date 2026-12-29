@@ -4,7 +4,7 @@
 
 | 平台 | 版本 | 构建说明 |
 | --- | --- | --- |
-| Windows x64 | V2.1 R6 | [Windows 构建指南](Windows-R6/windows-kit/README.txt) |
+| Windows x64 | V2.1 R6 Preset | [Windows 构建指南](Windows-R6/windows-kit/README.txt) |
 | Debian 13 amd64 | R8 | [Linux 构建指南](Linux-R8/linux-kit/README.md) |
 
 ## 本地构建

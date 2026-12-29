@@ -11,6 +11,7 @@ class QString;
 
 namespace FengWindow {
 void watchCorners(QWidget *window);
+bool askMicrophone(bool (*openSettings)());
 void installMainBar(QMainWindow *window);
 void decorate(QWidget *window, bool keepStyle = false);
 
