@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Feng Bro Voice Chat
+Name[zh_CN]=Feng Bro 语音
+Comment=Voice chat for Feng Bro
+Exec=/usr/bin/fengbro
+TryExec=/usr/bin/fengbro
+Icon=fengbro
+Terminal=false
+Categories=Network;Audio;Chat;

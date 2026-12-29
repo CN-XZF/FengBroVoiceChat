@@ -1,0 +1,1 @@
+Qt SQLite OK: source read-only, backup, merge, duplicate skip, password exclusion and rollback

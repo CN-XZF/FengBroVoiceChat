@@ -1,0 +1,11 @@
+lag 0 hits 837 attenuation 19.25 dB CPU 0.40 ms/s
+lag 17 hits 832 attenuation 19.13 dB CPU 0.43 ms/s
+lag 42 hits 845 attenuation 19.95 dB CPU 0.43 ms/s
+lag 78 hits 835 attenuation 20.03 dB CPU 0.44 ms/s
+lag 120 hits 837 attenuation 19.25 dB CPU 0.41 ms/s
+lag 180 hits 838 attenuation 19.90 dB CPU 0.43 ms/s
+lag 199 hits 832 attenuation 19.79 dB CPU 0.43 ms/s
+lag 220 hits 170 attenuation 0.88 dB CPU 0.96 ms/s
+lag -1 hits 0 attenuation -0.00 dB CPU 1.06 ms/s
+lag -2 hits 277 attenuation 0.77 dB CPU 0.76 ms/s
+lag -3 hits 3 attenuation 0.00 dB CPU 0.71 ms/s

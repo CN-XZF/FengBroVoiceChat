@@ -1,0 +1,8 @@
+set -e
+source ./env
+for pair in 'old new' 'new old' 'old new';do
+ for i in 4 5 1 2 3;do
+  for exe in $pair; do ./$exe $i $exe;done
+  cmp old$i.raw new$i.raw
+ done
+done

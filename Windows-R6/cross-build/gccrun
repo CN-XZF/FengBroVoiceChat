@@ -1,0 +1,9 @@
+cd /workspace
+d=$PWD/work/winbuild
+export PATH=$d/gcc/usr/bin:$PWD/work/cmakekit/cmake/data/bin:$PWD/work/cmakekit/bin:$PATH
+export PYTHONPATH=$PWD/work/cmakekit
+export LD_LIBRARY_PATH=$d/host/PySide6/Qt/lib
+export PKG_CONFIG_LIBDIR=$d/ucrt64/lib/pkgconfig
+export CMAKE_BUILD_PARALLEL_LEVEL=2
+p=$d/gcc/usr/bin/x86_64-w64-mingw32
+cmake -S mumble-src -B $d/gb -G Ninja -DCMAKE_PREFIX_PATH=$d/ucrt64 -DQT_HOST_PATH=$PWD/work/qt/usr -DQT_HOST_PATH_CMAKE_DIR=$PWD/work/qt/usr/lib/x86_64-linux-gnu/cmake -DProtobuf_PROTOC_EXECUTABLE=$d/bin/protoc -DCMAKE_SYSTEM_NAME=Windows -DCMAKE_SYSTEM_PROCESSOR=AMD64 -DCMAKE_C_COMPILER=$p-gcc-posix -DCMAKE_CXX_COMPILER=$p-g++-posix -DCMAKE_RC_COMPILER=$p-windres -DCMAKE_BUILD_TYPE=Release $(unzip -p releases/FengBro-Source.zip windows-kit/build-options.txt|tr -d '\r'|sed 's/^/-D/') -Dtranslations=ON -Dlto=OFF -DCMAKE_CXX_FLAGS_RELEASE="-O1 -DNDEBUG -DPROTOBUF_USE_DLLS" -DProtobuf_LIBRARY=$d/ucrt64/lib/libprotobuf.dll.a && cmake --build $d/gb --target mumble -- -k 10

@@ -1,0 +1,3 @@
+WAV 48 kHz / 16 bit / mono / 3s; both models accept; silence rejected; capture suppression OK
+Synthetic DirectML trace counts, adapter selection OK
+Login target separation OK

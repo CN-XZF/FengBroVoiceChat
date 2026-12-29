@@ -1,0 +1,13 @@
+cd /workspace
+d=$PWD/work/winbuild
+export PATH=$d/gcc/usr/bin:$PWD/work/cmakekit/cmake/data/bin:$PWD/work/cmakekit/bin:$PATH
+export PYTHONPATH=$PWD/work/cmakekit
+export LD_LIBRARY_PATH=$d/host/PySide6/Qt/lib
+export PKG_CONFIG_LIBDIR=$d/ucrt64/lib/pkgconfig
+export CMAKE_BUILD_PARALLEL_LEVEL=2
+cd $d/gb
+set -e
+bash -e /workspace/work/v21/cmd
+x86_64-w64-mingw32-ar r src/mumble/libmumble_client_lib.a src/mumble/CMakeFiles/mumble_client_lib.dir/{AudioConfigDialog,AudioOutput,AudioInput,isolation/Isolation}.cpp.obj
+bash ../final-link
+x86_64-w64-mingw32-strip mumble.exe
